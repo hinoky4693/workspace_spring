@@ -9,8 +9,8 @@ import java.util.Map;
 @Service
 public class GoogleOAuthService {
 
-    private final String clientId 			= "132153140522-46cvv4nbdb8gi5soug53972g2vaa9hgn.apps.googleusercontent.com";
-    private final String clientSecret 		= "1SHdnEEJChFeerfO8lRV6rBJ";
+    private final String clientId 			= System.getenv("GOOGLE_CLIENT_ID");
+    private final String clientSecret 		= System.getenv("GOOGLE_CLIENT_SECRET");
     private final String redirectUri 		= "http://localhost:8089/oauth2callback";
     private final String tokenEndpoint 		= "https://oauth2.googleapis.com/token";
     private final String userInfoEndpoint 	= "https://www.googleapis.com/userinfo/v2/me";
