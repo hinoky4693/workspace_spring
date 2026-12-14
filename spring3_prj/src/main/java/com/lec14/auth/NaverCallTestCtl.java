@@ -70,7 +70,7 @@ public class NaverCallTestCtl {
     public void loginNaver( @RequestParam(value = "code") String code, 
     						@RequestParam(value = "state") String state){
     	this.authCode = code;
-    	System.out.println("1.authCode:" + code);
+    	// Sensitive authentication data must not be logged.
     	
     	
     	//-------------------------------------------------------------------------
@@ -103,8 +103,8 @@ public class NaverCallTestCtl {
 		ResponseEntity<Map> tokenResponse = restTemplate.exchange(ENDPOINT_URL_TOKEN, HttpMethod.POST, entity, Map.class);
 		Map<String, Object> bodyMap = tokenResponse.getBody();
 		String accessToken = (String) bodyMap.get("access_token");
-		System.out.println("2.토큰 응답(body): "  + bodyMap.toString());
-		System.out.println("2.토큰 응답(token): " + accessToken);
+		// Sensitive authentication data must not be logged.
+		// Sensitive authentication data must not be logged.
 		
 		
         //-------------------------------------------------------------------------
@@ -120,7 +120,7 @@ public class NaverCallTestCtl {
         
         restTemplate = new RestTemplate();
         ResponseEntity<Map> userinfoResponse = restTemplate.exchange(ENDPOINT_URL_USERINFO, HttpMethod.POST, entity, Map.class);
-        System.out.println("5.유저정보:" + userinfoResponse.toString());       
+        // Sensitive authentication data must not be logged.
     }
     
 }
