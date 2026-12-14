@@ -67,7 +67,7 @@ public class GoogleCallTestCtl {
     @RequestMapping(value="/test_google_oauth2callback", method = RequestMethod.GET)
     public void loginGoogle(@RequestParam(value = "code") String code){
     	this.authCode = code;
-    	System.out.println("1.authCode:" + code);
+    	// Sensitive authentication data must not be logged.
     	
     	//-------------------------------------------------------------------------
         //토큰 요청
@@ -87,15 +87,15 @@ public class GoogleCallTestCtl {
                 .clientSecret(CLIENT_PW)
                 .grantType("authorization_code")
                 .redirectUri(CALLBACK_URL).build();
-        System.out.println("2.토큰요청 필수 바디(vo):" + googleRequestVO.toString());
+        // Sensitive authentication data must not be logged.
         /**
          GoogleRequestVO(
          * clientId=132153140522-46cvv4nbdb8gi5sou3972g2vaa9hg.apps.googleusercontent.com, 
          * redirectUri=http://localhost:8089/test_google_oauth2callback, 
-         * clientSecret=1SHdnEEJChFrfO8lRV6rB, 
+         * clientSecret=[REDACTED], 
            responseType=null, 
            scope=null, 
-         * code=4/0ATx3LY5Zv-hVDO-XY68Y1-xZOPs7USoju8HBsEmWELGFZGPr9I-SdaeX1R4AJMvOThA, 
+         * code=[REDACTED], 
            accessType=null, 
          * grantType=authorization_code,  //고정값(인가code를 통한 로그인 방식)
            state=null, 
@@ -106,15 +106,15 @@ public class GoogleCallTestCtl {
         
         RestTemplate restTemplate = new RestTemplate();
     	ResponseEntity<GoogleResponseVO> tokenResponse = restTemplate.postForEntity(ENDPOINT_URL_TOKEN, googleRequestVO, GoogleResponseVO.class);
-        System.out.println("2.토큰 응답:" + tokenResponse.toString());
+        // Sensitive authentication data must not be logged.
         /**
          <200 OK,tokenResponse(
-         * access_token=ya29.a0AXooCgvDOaSSsTcWHQvPxodXuQ4LZnp3whkg_79CWrURjZ9VXNu9NxRa-D1jZl_Yt-VQVrggx17xmXArImhdZ3QVammOX0x9NcthRjMeskd7RG2jpFpwPrVg_T1iwP3VwSSjfi_-VHG7gdFFeBmskkXFvvUgpYzQaCgYKASUSARMSFQHGX2MiJK_y_-OGPHbN7clZS9IYfQ017, 
+         * access_token=[REDACTED], 
            expires_in=3599, 
-           refresh_token=null, 
+           refresh_token=[REDACTED], 
            scope=https://www.googleapis.com/auth/userinfo.profile openid https://www.googleapis.com/auth/userinfo.email, 
            token_type=Bearer,   //고정값
-         * id_token=eyJhbGciOiJSUzI1NiIsImtpZCI6IjJhZjkwg3YmUxNDBjMjAwMzg4OThhNmVmYTExMjgzZGFiNjAzMWQiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiIxMzIxNTMxNDA1MjItNDZjdnY0bmJkYjhnaTVzb3VnNTM5NzJnMnZhYTloZ24uYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJhdWQiOiIxMzIxNTMxNDA1MjItNDZjdnY0bmJkYjhnaTVzb3VnNTM5NzJnMnZhYTloZ24uYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJzdWIiOiIxMTY3ODI5NTY4MzUwMTQ5MzY2MTYiLCJlbWFpbCI6ImNvbXMua29yZWFAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImF0X2hhc2giOiJLZ3NLN05LQ1BUZVkwRWdFTFRvZE1RIiwibmFtZSI6IuydtOqyve2ZlCIsInBpY3R1cmUiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NMYlRiWTlGVWdCeURybUgxQ21RUlF5VV9iMURGRVdjdWJjNlNqUjR1WmZEV1hWYU4wPXM5Ni1jIiwiZ2l2ZW5fbmFtZSI6Iuqyve2ZlCIsImZhbWlseV9uYW1lIjoi7J20IiwiaWF0IjoxNzE5OTYyODc5LCJleHAiOjE3MTk5NjY0Nzl9.YhG5yHG2yfmA_I5kWNIaiPax-VpN0GqdyomwkGItAFJKJ40O2jVbFY7jPTBRQM3kfwtaqbeqo0vdKrdKrrfZv1m9sAMtav82P2jZgPnoweSexGJ_SVtFVwI_Mlz312V2AaRyh7qr9JhbSDl2-JzzZIwKmIYIL34Vh92iBYy8i7-EQYqukRYzEtD15StGNUSqUWE-FpQ86KLZQw8k7UwdbVLU4dK0kFWcvQrnCAhOdsHyCqB7E9mwevkrBKKEKIcBsQraHcFe6xbtXTBvBjWn8BuMZjwi-_ElrusVkfJINUc24JFctLKrpE0e2Uzt_FdvP6YfHudcZFWGj5wgGPM1U)
+         * id_token=[REDACTED]
            ,{Date=[Tue, 02 Jul 2024 23:27:59 GMT], Expires=[Mon, 01 Jan 1990 00:00:00 GMT], Cache-Control=[no-cache, no-store, max-age=0, must-revalidate], Pragma=[no-cache], Content-Type=[application/json; charset=utf-8], Vary=[X-Origin, Referer, Origin,Accept-Encoding], Server=[scaffolding on HTTPServer2], X-XSS-Protection=[0], X-Frame-Options=[SAMEORIGIN], X-Content-Type-Options=[nosniff], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Accept-Ranges=[none], Transfer-Encoding=[chunked]}>
          */
         
@@ -133,8 +133,8 @@ public class GoogleCallTestCtl {
         
         ResponseEntity<GoogleInfResponseVO> tokenInfoResponse = restTemplate.postForEntity("https://oauth2.googleapis.com/tokeninfo", map, GoogleInfResponseVO.class);
         String email = tokenInfoResponse.getBody().getEmail();
-        System.out.println("3.토큰유효성검증 응답(body):" + tokenInfoResponse.toString());
-        System.out.println("3.토큰유효성검증 응답(email):" +email);
+        // Sensitive authentication data must not be logged.
+        // Sensitive authentication data must not be logged.
         /**
          <200 OK,tokenInfoResponse(
            iss=https://accounts.google.com, 
@@ -168,7 +168,7 @@ public class GoogleCallTestCtl {
         
         restTemplate = new RestTemplate();
         ResponseEntity<Map> userinfoResponse = restTemplate.exchange(ENDPOINT_URL_USERINFO, HttpMethod.GET, entity, Map.class);
-        System.out.println("4.유저정보 응답:" +userinfoResponse.toString());    
+        // Sensitive authentication data must not be logged.
     }
     
     
