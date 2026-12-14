@@ -68,7 +68,7 @@ public class KakaoCallTestCtl {
     @RequestMapping(value="/test_kakao_oauth2callback", method = RequestMethod.GET)
     public void loginKakao(@RequestParam(value = "code") String code){
     	this.authCode = code;
-    	System.out.println("1.authCode:" + code);
+    	// Sensitive authentication data must not be logged.
     	
     	
     	//-------------------------------------------------------------------------
@@ -97,8 +97,8 @@ public class KakaoCallTestCtl {
 		ResponseEntity<Map> tokenResponse = restTemplate.exchange(ENDPOINT_URL_TOKEN, HttpMethod.POST, entity, Map.class);
 		Map<String, Object> bodyMap = tokenResponse.getBody();
 		String accessToken = (String)bodyMap.get("access_token");
-		System.out.println("2.토큰 응답(body): "  + tokenResponse.toString());
-		System.out.println("2.토큰 응답(token): " + accessToken);
+		// Sensitive authentication data must not be logged.
+		// Sensitive authentication data must not be logged.
      	
         //-------------------------------------------------------------------------
         // 획득한 AccessToken으로 유저정보 가져오기
@@ -114,7 +114,7 @@ public class KakaoCallTestCtl {
         
         restTemplate = new RestTemplate();
         ResponseEntity<Map> userinfoResponse = restTemplate.exchange(ENDPOINT_URL_USERINFO, HttpMethod.POST, entity, Map.class);
-        System.out.println("5.유저정보 응답:" + userinfoResponse.toString());       
+        // Sensitive authentication data must not be logged.
     }
     
 }
