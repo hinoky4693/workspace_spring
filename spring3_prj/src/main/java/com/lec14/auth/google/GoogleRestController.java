@@ -22,7 +22,7 @@
 //	 //@Value("${google.client.id}")
 //    private String googleClientId = "132153140522-46cvv4nbdb8gi5soug53972g2vaa9hgn.apps.googleusercontent.com";
 //    //@Value("${google.client.pw}")
-//    private String googleClientPw = "1SHdnEEJChFeerfO8lRV6rBJ";
+//    private String googleClientPw = System.getenv("GOOGLE_CLIENT_SECRET");
 //    
 //    private String authCode="";
 //    private String redirectUri = "http://localhost:8089/oauth2callback";
@@ -47,7 +47,7 @@
 //    @RequestMapping(value="/oauth2callback", method = RequestMethod.GET)
 //    public String loginGoogle(@RequestParam(value = "code") String code, HttpServletResponse response){
 //    	
-//    	//http://localhost:8089/oauth2callback?code=4%2F0ATx3LY7bzr5ySpFPKF7yGe7117S5RPzmKL98OKC7MakXbpXyGtp2j3InngCLE-nsJ6Wp-A&scope=email+profile+openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email&authuser=0&prompt=consent
+//    	//http://localhost:8089/oauth2callback?code=[REDACTED]&scope=email+profile+openid+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email&authuser=0&prompt=consent
 //    	this.authCode = code;
 //    	System.out.println("authCode:" + code);
 //    	
@@ -67,10 +67,10 @@
 //         GoogleRequest(
 //         * clientId=132153140522-46cvv4nbdb8gi5soug53972g2vaa9hgn.apps.googleusercontent.com, 
 //         * redirectUri=http://localhost:8089/oauth2callback, 
-//         * clientSecret=1SHdnEEJChFeerfO8lRV6rBJ, 
+//         * clientSecret=[REDACTED], 
 //           responseType=null, 
 //           scope=null, 
-//         * code=4/0ATx3LY5Zv-hVDO-XY68Y1-xZOPs7Us6Soju8HBsEmWELGFZGPr9I-SdaeX1R4AJMvOThuA, 
+//         * code=[REDACTED], 
 //           accessType=null, 
 //         * grantType=authorization_code,  //고정값(인가code를 통한 로그인 방식)
 //           state=null, 
@@ -88,12 +88,12 @@
 //        System.out.println(googleResponse.toString());
 //        /**
 //         <200 OK,GoogleResponse(
-//         * access_token=ya29.a0AXooCgvDOaSSsTcWHQvPxodXuQ4LZnp3whkg_79CWrURjZ9VGVXNu9NxRa-D1jZl_Yt-VQVrggx17xmXArImhdZ3QVammOX0eHx9NcthRjMeskd7RG2jpFpwPrVg_T1iwP3VwSSjfi_-VHG7gdFFeBmskkXFvvUgpYzQaCgYKASUSARMSFQHGX2MiJK_y_-OGPHbN7clZS9IYfQ0171, 
+//         * access_token=[REDACTED], 
 //           expires_in=3599, 
-//           refresh_token=null, 
+//           refresh_token=[REDACTED], 
 //           scope=https://www.googleapis.com/auth/userinfo.profile openid https://www.googleapis.com/auth/userinfo.email, 
 //           token_type=Bearer,   //고정값
-//         * id_token=eyJhbGciOiJSUzI1NiIsImtpZCI6IjJhZjkwZTg3YmUxNDBjMjAwMzg4OThhNmVmYTExMjgzZGFiNjAzMWQiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiIxMzIxNTMxNDA1MjItNDZjdnY0bmJkYjhnaTVzb3VnNTM5NzJnMnZhYTloZ24uYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJhdWQiOiIxMzIxNTMxNDA1MjItNDZjdnY0bmJkYjhnaTVzb3VnNTM5NzJnMnZhYTloZ24uYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJzdWIiOiIxMTY3ODI5NTY4MzUwMTQ5MzY2MTYiLCJlbWFpbCI6ImNvbXMua29yZWFAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImF0X2hhc2giOiJLZ3NLN05LQ1BUZVkwRWdFTFRvZE1RIiwibmFtZSI6IuydtOqyve2ZlCIsInBpY3R1cmUiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NMYlRiWTlGVWdCeURybUgxQ21RUlF5VV9iMURGRVdjdWJjNlNqUjR1WmZEV1hWYU4wPXM5Ni1jIiwiZ2l2ZW5fbmFtZSI6Iuqyve2ZlCIsImZhbWlseV9uYW1lIjoi7J20IiwiaWF0IjoxNzE5OTYyODc5LCJleHAiOjE3MTk5NjY0Nzl9.YhG5yHG2yfmA_I5kWNIaiPax-VpN0GqdyomwkGItAFJKJ40O2jVbFY7jPTBRQM3kfwtaqbeqo0vdKrdKrrfZv1m9sAMtav82P2jZgPnoweSexGJ_SVtFVwI_Mlz312V2AaRyh7qr9JhbSDl2-JzzZIwKmIYIL34Vh92iBYy8i7-EQYqukRYzEtD15StGNUSqUWE-FpQ86KLZQw8k7UwdbVLU4dK0kFWcvQrnCAhOdsHyCqB7E9mwevkrBKKEKIcBsQraHcFe6xbtXTBvBjWn8BuMZjwi-_ElrusVkfJINUc24JFctLKrpE0e2Uzt_FdvP6YfHudcZFWGj5wgGPM1Ug)
+//         * id_token=[REDACTED]
 //           ,{Date=[Tue, 02 Jul 2024 23:27:59 GMT], Expires=[Mon, 01 Jan 1990 00:00:00 GMT], Cache-Control=[no-cache, no-store, max-age=0, must-revalidate], Pragma=[no-cache], Content-Type=[application/json; charset=utf-8], Vary=[X-Origin, Referer, Origin,Accept-Encoding], Server=[scaffolding on HTTPServer2], X-XSS-Protection=[0], X-Frame-Options=[SAMEORIGIN], X-Content-Type-Options=[nosniff], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Accept-Ranges=[none], Transfer-Encoding=[chunked]}>
 //         */
 //        
